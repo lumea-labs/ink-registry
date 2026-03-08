@@ -1,0 +1,66 @@
+{
+  "name": "landing-page",
+  "description": "Build a conversion-optimized landing page with React, Tailwind, and motion animations.",
+  "version": "1.0.0",
+  "author": "lumea-labs",
+  "tags": ["frontend", "landing", "react", "tailwind"],
+  "parameters": [
+    {
+      "name": "project-name",
+      "description": "Name of the project",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "product-name",
+      "description": "Name of the product being promoted",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "product-description",
+      "description": "One-line description of the product",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "cta-url",
+      "description": "Primary call-to-action URL",
+      "type": "string",
+      "default": "#signup"
+    }
+  ],
+  "mission": {
+    "tasks": [
+      {
+        "title": "Scaffold Vite + React project",
+        "description": "Create a new Vite project called {{project-name}} with React, TypeScript, and Tailwind CSS v4. Set up the directory structure: src/components/, src/sections/, src/assets/, public/. Configure fonts (Inter or similar), base styles, and design tokens.",
+        "assignTo": "frontend-dev"
+      },
+      {
+        "title": "Build hero section",
+        "description": "Create the hero section for {{product-name}}: {{product-description}}. Include a compelling headline, subheadline, primary CTA button linking to {{cta-url}}, and a hero image/illustration area. Add Motion entrance animations (fade-up, stagger). Make it responsive (mobile-first).",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Scaffold Vite + React project"]
+      },
+      {
+        "title": "Build features and social proof sections",
+        "description": "Create a features grid section (3-4 features with icons, titles, descriptions) and a social proof section (testimonials or logos). Use subtle scroll-triggered animations. Ensure consistent spacing and visual hierarchy.",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Scaffold Vite + React project"]
+      },
+      {
+        "title": "Build pricing and CTA sections",
+        "description": "Create a pricing section with 2-3 tiers (or a single highlighted plan) and a final CTA section with a strong closing message and {{cta-url}} button. Add a sticky navbar with smooth scroll navigation to each section.",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Build features and social proof sections"]
+      },
+      {
+        "title": "SEO and performance optimization",
+        "description": "Add comprehensive SEO meta tags (title, description, Open Graph, Twitter Cards) for {{product-name}}. Add structured data (JSON-LD). Optimize images (WebP, lazy loading, explicit dimensions). Ensure Lighthouse score >95 on performance, accessibility, and SEO.",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Build pricing and CTA sections"]
+      }
+    ]
+  }
+}

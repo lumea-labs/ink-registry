@@ -1,0 +1,68 @@
+{
+  "name": "fullstack-app",
+  "description": "Full-stack app with Next.js frontend, tRPC API layer, and PostgreSQL database.",
+  "version": "1.0.0",
+  "author": "lumea-labs",
+  "tags": ["fullstack", "nextjs", "trpc", "postgres"],
+  "parameters": [
+    {
+      "name": "project-name",
+      "description": "Name of the project",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "css",
+      "description": "CSS framework",
+      "type": "string",
+      "default": "tailwind",
+      "enum": ["tailwind", "css-modules", "vanilla"]
+    },
+    {
+      "name": "auth-provider",
+      "description": "Authentication provider",
+      "type": "string",
+      "default": "next-auth",
+      "enum": ["next-auth", "clerk", "none"]
+    }
+  ],
+  "mission": {
+    "tasks": [
+      {
+        "title": "Scaffold Next.js project",
+        "description": "Create a new Next.js 14 project called {{project-name}} with App Router, TypeScript, and {{css}}. Set up the directory structure: app/ (with layout, page, api/), components/, lib/, server/ (for tRPC routers), and db/ (for Drizzle schema).",
+        "assignTo": "frontend-dev"
+      },
+      {
+        "title": "Set up database with Drizzle ORM",
+        "description": "Configure Drizzle ORM with PostgreSQL. Create the schema with users, sessions, and accounts tables. Set up drizzle.config.ts, the db connection in lib/db.ts, and generate the initial migration. Add a seed script.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Scaffold Next.js project"]
+      },
+      {
+        "title": "Configure tRPC",
+        "description": "Set up tRPC v11 with: server-side context (with session and db), app router integration (route handler at app/api/trpc/[trpc]/route.ts), client-side provider, and a sample router with user.list and user.getById procedures.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Set up database with Drizzle ORM"]
+      },
+      {
+        "title": "Implement authentication",
+        "description": "Set up {{auth-provider}} authentication with email/password and GitHub OAuth providers. Create sign-in, sign-up, and sign-out pages. Add session middleware to tRPC context. Protect authenticated routes.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Configure tRPC"]
+      },
+      {
+        "title": "Build UI components and pages",
+        "description": "Create the main application pages: landing page (/), dashboard (/ protected), settings (/settings). Build reusable components: Button, Input, Card, Avatar, Navbar, Sidebar. Use {{css}} for styling. Ensure responsive design and dark mode support.",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Implement authentication"]
+      },
+      {
+        "title": "Write E2E tests",
+        "description": "Set up Playwright for E2E testing. Write tests for: authentication flow (sign up, sign in, sign out), dashboard access (authenticated vs unauthenticated), navigation, and form submissions. Include both happy path and error scenarios.",
+        "assignTo": "frontend-dev",
+        "dependsOn": ["Build UI components and pages"]
+      }
+    ]
+  }
+}

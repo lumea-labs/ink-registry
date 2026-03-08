@@ -1,0 +1,80 @@
+{
+  "name": "rest-api-scaffold",
+  "description": "Scaffold a REST API with Express, JWT auth, Prisma ORM, and full test coverage.",
+  "version": "1.0.0",
+  "author": "lumea-labs",
+  "tags": ["backend", "api", "express", "prisma"],
+  "parameters": [
+    {
+      "name": "project-name",
+      "description": "Name of the project (used as directory name and package.json name)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "database",
+      "description": "Database engine to use with Prisma",
+      "type": "string",
+      "default": "postgresql",
+      "enum": ["postgresql", "mysql", "sqlite"]
+    },
+    {
+      "name": "auth",
+      "description": "Authentication strategy",
+      "type": "string",
+      "default": "jwt",
+      "enum": ["jwt", "session", "none"]
+    },
+    {
+      "name": "port",
+      "description": "Server port",
+      "type": "number",
+      "default": 3000
+    }
+  ],
+  "mission": {
+    "tasks": [
+      {
+        "title": "Initialize project structure",
+        "description": "Create a new Node.js project called {{project-name}} with TypeScript. Set up package.json with type: module, tsconfig.json with strict mode, and the directory structure: src/ (with routes/, middleware/, services/, utils/), prisma/, and tests/.",
+        "assignTo": "backend-dev"
+      },
+      {
+        "title": "Set up Prisma ORM",
+        "description": "Initialize Prisma with {{database}} as the provider. Create the schema with a User model (id, email, password, name, createdAt, updatedAt) and any other models needed for a basic CRUD API. Generate the client and create an initial migration.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Initialize project structure"]
+      },
+      {
+        "title": "Implement Express server with middleware",
+        "description": "Create the Express server on port {{port}} with: CORS middleware, JSON body parser, request logging (morgan), rate limiting (express-rate-limit), helmet for security headers, and a health check endpoint at GET /health.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Initialize project structure"]
+      },
+      {
+        "title": "Implement authentication",
+        "description": "Implement {{auth}} authentication. For JWT: create register (POST /auth/register), login (POST /auth/login), refresh token (POST /auth/refresh), and a protect middleware that validates the Bearer token. Hash passwords with bcrypt. Store refresh tokens in the database.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Set up Prisma ORM", "Implement Express server with middleware"]
+      },
+      {
+        "title": "Create CRUD routes with validation",
+        "description": "Create RESTful CRUD routes for the User resource (GET /users, GET /users/:id, PUT /users/:id, DELETE /users/:id) protected by auth middleware. Use Zod for request body and parameter validation. Return proper HTTP status codes and consistent JSON error responses.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Implement authentication"]
+      },
+      {
+        "title": "Write test suite",
+        "description": "Write a comprehensive test suite using Vitest and Supertest. Cover: auth flow (register, login, token refresh, protected route access), CRUD operations (create, read, update, delete with validation errors), middleware (rate limiting, invalid JSON, 404 handling). Use a test database. Aim for >80% coverage.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Create CRUD routes with validation"]
+      },
+      {
+        "title": "Generate API documentation",
+        "description": "Create an OpenAPI 3.0 spec file (openapi.yaml) documenting all endpoints, request/response schemas, authentication requirements, and error responses. Also write a README.md with setup instructions, environment variables, and example curl commands.",
+        "assignTo": "backend-dev",
+        "dependsOn": ["Create CRUD routes with validation"]
+      }
+    ]
+  }
+}
