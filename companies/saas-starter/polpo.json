@@ -2,7 +2,11 @@
   "org": "saas-starter",
   "version": "1.0.0",
   "author": "lumea-labs",
-  "tags": ["saas", "starter", "fullstack"],
+  "tags": [
+    "saas",
+    "starter",
+    "fullstack"
+  ],
   "teams": [
     {
       "name": "engineering",
@@ -11,9 +15,17 @@
         {
           "name": "backend-dev",
           "role": "Senior Backend Developer",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
-          "skills": ["typescript-best-practices"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "bash",
+            "glob",
+            "grep"
+          ],
+          "skills": [
+            "typescript-best-practices"
+          ],
           "identity": {
             "title": "Senior Backend Developer",
             "bio": "Backend engineer handling APIs, databases, authentication, and server-side logic.",
@@ -30,9 +42,17 @@
         {
           "name": "frontend-dev",
           "role": "Frontend Developer",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
-          "skills": ["typescript-best-practices"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "bash",
+            "glob",
+            "grep"
+          ],
+          "skills": [
+            "typescript-best-practices"
+          ],
           "identity": {
             "title": "Frontend Developer",
             "bio": "Frontend engineer building the user-facing application with React/Next.js.",
@@ -49,8 +69,14 @@
         {
           "name": "devops",
           "role": "DevOps Engineer",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "bash",
+            "glob",
+            "grep"
+          ],
           "identity": {
             "title": "DevOps Engineer",
             "bio": "Infrastructure engineer handling deployment, CI/CD, and operations.",

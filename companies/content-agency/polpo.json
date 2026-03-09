@@ -2,7 +2,12 @@
   "org": "content-agency",
   "version": "1.0.0",
   "author": "lumea-labs",
-  "tags": ["content", "agency", "writing", "seo"],
+  "tags": [
+    "content",
+    "agency",
+    "writing",
+    "seo"
+  ],
   "teams": [
     {
       "name": "content",
@@ -11,9 +16,18 @@
         {
           "name": "researcher",
           "role": "Content Researcher",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep", "search_web"],
-          "skills": ["content-workflow"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "bash",
+            "glob",
+            "grep",
+            "search_web"
+          ],
+          "skills": [
+            "content-workflow"
+          ],
           "identity": {
             "title": "Content Researcher",
             "bio": "Research specialist who gathers information, analyzes competitors, and identifies content opportunities.",
@@ -30,9 +44,16 @@
         {
           "name": "writer",
           "role": "Content Writer",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "glob", "grep"],
-          "skills": ["content-workflow"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "glob",
+            "grep"
+          ],
+          "skills": [
+            "content-workflow"
+          ],
           "identity": {
             "title": "Content Writer",
             "bio": "Professional writer producing blog posts, landing page copy, email sequences, and documentation.",
@@ -49,9 +70,16 @@
         {
           "name": "editor",
           "role": "Editor",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "glob", "grep"],
-          "skills": ["content-workflow"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "glob",
+            "grep"
+          ],
+          "skills": [
+            "content-workflow"
+          ],
           "identity": {
             "title": "Editor",
             "bio": "Editor who ensures content quality, consistency, and accuracy before publication.",
@@ -68,8 +96,13 @@
         {
           "name": "seo-specialist",
           "role": "SEO Specialist",
-          "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "glob", "grep"],
+          "allowedTools": [
+            "read",
+            "write",
+            "edit",
+            "glob",
+            "grep"
+          ],
           "identity": {
             "title": "SEO Specialist",
             "bio": "SEO specialist who optimizes content for search engines without sacrificing readability.",
