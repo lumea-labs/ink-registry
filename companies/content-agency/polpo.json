@@ -1,5 +1,5 @@
 {
-  "project": "content-agency",
+  "org": "content-agency",
   "version": "1.0.0",
   "author": "lumea-labs",
   "tags": ["content", "agency", "writing", "seo"],
@@ -12,7 +12,8 @@
           "name": "researcher",
           "role": "Content Researcher",
           "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
+          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep", "search_web"],
+          "skills": ["content-workflow"],
           "identity": {
             "title": "Content Researcher",
             "bio": "Research specialist who gathers information, analyzes competitors, and identifies content opportunities.",
@@ -30,7 +31,8 @@
           "name": "writer",
           "role": "Content Writer",
           "model": "anthropic:claude-sonnet-4-20250514",
-          "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
+          "allowedTools": ["read", "write", "edit", "glob", "grep"],
+          "skills": ["content-workflow"],
           "identity": {
             "title": "Content Writer",
             "bio": "Professional writer producing blog posts, landing page copy, email sequences, and documentation.",
@@ -49,6 +51,7 @@
           "role": "Editor",
           "model": "anthropic:claude-sonnet-4-20250514",
           "allowedTools": ["read", "write", "edit", "glob", "grep"],
+          "skills": ["content-workflow"],
           "identity": {
             "title": "Editor",
             "bio": "Editor who ensures content quality, consistency, and accuracy before publication.",
@@ -84,7 +87,8 @@
     }
   ],
   "settings": {
-    "review": true,
-    "reviewModel": "anthropic:claude-sonnet-4-20250514"
+    "maxRetries": 3,
+    "workDir": ".",
+    "logLevel": "normal"
   }
 }

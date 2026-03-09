@@ -1,5 +1,5 @@
 {
-  "project": "saas-starter",
+  "org": "saas-starter",
   "version": "1.0.0",
   "author": "lumea-labs",
   "tags": ["saas", "starter", "fullstack"],
@@ -13,6 +13,7 @@
           "role": "Senior Backend Developer",
           "model": "anthropic:claude-sonnet-4-20250514",
           "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
+          "skills": ["typescript-best-practices"],
           "identity": {
             "title": "Senior Backend Developer",
             "bio": "Backend engineer handling APIs, databases, authentication, and server-side logic.",
@@ -31,6 +32,7 @@
           "role": "Frontend Developer",
           "model": "anthropic:claude-sonnet-4-20250514",
           "allowedTools": ["read", "write", "edit", "bash", "glob", "grep"],
+          "skills": ["typescript-best-practices"],
           "identity": {
             "title": "Frontend Developer",
             "bio": "Frontend engineer building the user-facing application with React/Next.js.",
@@ -66,7 +68,9 @@
     }
   ],
   "settings": {
-    "review": true,
-    "reviewModel": "anthropic:claude-sonnet-4-20250514"
+    "maxRetries": 3,
+    "workDir": ".",
+    "logLevel": "normal",
+    "enableVolatileTeams": true
   }
 }
